@@ -40,6 +40,7 @@ function App() {
   }, [])
 
   const restantes = taches.filter((tache) => !tache.terminee).length
+  const nbTerminees = taches.length - restantes
 
   // Titre de l'onglet : ne se relance que si le nombre de tâches restantes change
   useEffect(() => {
@@ -60,6 +61,10 @@ function App() {
 
   function ajouterTache(titre) {
     setTaches([...taches, { id: Date.now(), titre, terminee: false }])
+  }
+
+  function supprimerTerminees() {
+    setTaches(taches.filter((tache) => !tache.terminee))
   }
 
   // Valeur dérivée : calculée à chaque affichage, pas stockée dans un état
@@ -92,6 +97,15 @@ function App() {
               onBasculer={basculerTache}
               onSupprimer={supprimerTache}
             />
+            <div className="ligne">
+              <button
+                className="danger"
+                onClick={supprimerTerminees}
+                disabled={nbTerminees === 0}
+              >
+                Supprimer les tâches terminées
+              </button>
+            </div>
           </>
         )}
       </Carte>
