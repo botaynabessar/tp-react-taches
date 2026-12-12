@@ -112,7 +112,7 @@ function App() {
       <Carte titre="Statistiques">
         <Statistiques taches={taches} />
       </Carte>
-      <Pied auteur="Ikram Makhmakh" />
+      <Pied auteur="Bothayna Bessar" />
     </div>
   )
 }
